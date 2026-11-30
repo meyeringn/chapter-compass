@@ -2,7 +2,9 @@
 
 **Plot your chapter's year.** A free, open-source planning toolkit, in all six official UN languages, for United Nations Association of the USA chapter leaders. Built Disabled-led and accessibility-first.
 
-*Data last verified: November 2026*
+*Data last verified: November 2026* · Every outside link is checked automatically each week.
+
+[![Links](https://github.com/meyeringn/chapter-compass/actions/workflows/links.yml/badge.svg)](https://github.com/meyeringn/chapter-compass/actions/workflows/links.yml)
 
 🔗 **Live site:** [meyeringn.github.io/chapter-compass](https://meyeringn.github.io/chapter-compass/)
 

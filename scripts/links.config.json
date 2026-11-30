@@ -1,0 +1,5 @@
+{
+  "repo": "meyeringn/chapter-compass",
+  "files": ["index.html", "data/*.js", "lang/*.js", "assets/js/*.js", "README.md", "data/methodology.md"],
+  "skip": ["fonts\\.bunny\\.net", "fonts\\.googleapis\\.com", "goatcounter\\.com", "gc\\.zgo\\.at", "creativecommons\\.org", "img\\.shields\\.io", "meyeringn\\.github\\.io", "new\\.express\\.adobe\\.com"]
+}

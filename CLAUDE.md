@@ -29,3 +29,7 @@ Static, no-framework planning toolkit for UNA-USA chapter leaders. Deployed on G
 
 ## Verifying UI changes
 Run `SCREENSHOTS=shots npm run test:browser` and look at the changed view at 1280px and 390px, in English and Arabic (right to left). Run the validator. Tab through the changed view. Then ask the `a11y-reviewer` agent to review the diff. Ship through a branch and pull request; a push to `main` goes live on GitHub Pages.
+
+## Link checks
+
+`node scripts/check-links.mjs` checks every outside link in the site and data files (needs network). `.github/workflows/links.yml` runs it weekly and opens or updates a "Broken links" issue when one breaks.

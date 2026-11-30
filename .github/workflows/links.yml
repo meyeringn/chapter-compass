@@ -1,0 +1,41 @@
+name: Check links
+
+# Weekly, on demand, and when link-bearing files change. A broken link fails the
+# run, shows as an annotation, and (on the weekly run) opens or updates a single
+# "Broken links" issue so it's easy to see and fix.
+on:
+  schedule:
+    - cron: "41 11 * * 1"   # Mondays, 6:41 a.m. Eastern
+  workflow_dispatch:
+  push:
+    paths: ["scripts/check-links.mjs", "scripts/links.config.json", ".github/workflows/links.yml"]
+  pull_request:
+    paths: ["index.html", "data/**", "lang/**", "assets/js/**", "*.js", "*.md"]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Check every outside link
+        id: check
+        run: node scripts/check-links.mjs
+      - name: Report
+        if: always()
+        run: cat link-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open or update the "Broken links" issue
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh issue list --state open --search 'in:title "Broken links"' --json number --jq '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file link-report.md
+          else gh issue create --title "Broken links" --body-file link-report.md; fi
