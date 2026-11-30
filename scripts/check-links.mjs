@@ -64,7 +64,10 @@ for (const [url, file] of links) {
   let s = await status(url);
   if (typeof s !== 'number' || s >= 500) { await sleep(5000); s = await status(url); } // one retry for flaky servers
   const line = `${s}  ${url}  (${file})`;
-  if (s === 401 || s === 403 || s === 429) { blocked.push(line); console.log(`::warning file=${file}::Link refused the checker (${s}): ${url}`); }
+  // Refusals and timeouts are warnings: many sites block or slow down cloud robots that a person
+  // can open fine. Missing pages, unknown domains and silent redirects to a homepage fail the run.
+  const unreachable = typeof s === 'string' && /Timeout|TIMEOUT|ECONNRESET|ECONNREFUSED|UND_ERR_SOCKET/.test(s);
+  if (s === 401 || s === 403 || s === 429 || unreachable) { blocked.push(line); console.log(`::warning file=${file}::Couldn't check from GitHub (${s}); open it by hand: ${url}`); }
   else if (typeof s !== 'number' || s >= 400) { broken.push(line); console.log(`::error file=${file}::Broken link (${s}): ${url}`); }
   else console.log(line);
 }
@@ -72,11 +75,11 @@ for (const [url, file] of links) {
 const report = [
   `Checked ${links.size} outside links on ${new Date().toISOString().slice(0, 10)}.`, '',
   broken.length ? `**${broken.length} broken:**\n\n${broken.map(b => `- \`${b}\``).join('\n')}` : 'No broken links.', '',
-  blocked.length ? `**${blocked.length} refused the checker** (check by hand; a person can usually open these):\n\n${blocked.map(b => `- \`${b}\``).join('\n')}` : '',
+  blocked.length ? `**${blocked.length} couldn't be checked from GitHub** (refused or timed out; open these by hand):\n\n${blocked.map(b => `- \`${b}\``).join('\n')}` : '',
 ].join('\n');
 writeFileSync(join(ROOT, 'link-report.md'), report + '\n');
 
-if (blocked.length) console.log(`\nWARN  ${blocked.length} link(s) refused the checker.`);
+if (blocked.length) console.log(`\nWARN  ${blocked.length} link(s) couldn't be checked from GitHub.`);
 if (broken.length) {
   console.log(`\nFAIL  ${broken.length} broken link(s):\n  ${broken.join('\n  ')}`);
   process.exit(1);
