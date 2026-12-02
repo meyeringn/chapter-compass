@@ -3,3 +3,18 @@ node_modules/
 *.log
 shots/
 link-report.md
+
+# Added for best-practice hygiene
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+CLAUDE.local.md
+.claude/settings.local.json
+shots-live/
+test-results/

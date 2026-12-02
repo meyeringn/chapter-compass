@@ -15,6 +15,7 @@ Static, no-framework planning toolkit for UNA-USA chapter leaders. Deployed on G
 - Share links, backup files, and storage are untrusted input. Run them through `cleanPlan`, `cleanPlans`, `cleanEntry`/`cleanLog`, and `cleanDraft`, and key lookup tables with `dict()` (no prototype), never `{}`. Escape everything rendered with `esc()`.
 - GoatCounter counts `location.pathname` only, because `?plan=` carries a chapter's plan. Keep it that way.
 - Nothing leaves the browser. Don't add APIs, trackers, or third-party scripts. GoatCounter (cookie-free) is the only exception.
+- `index.html` has a Content-Security-Policy meta tag (Bunny Fonts and GoatCounter only). Any new outside host needs adding there too.
 
 ## Rules
 - IMPORTANT: six languages. Every new string goes in `assets/js/i18n.js` (`en`, `es`) AND in each `lang/{fr,ru,zh,ar}.js`, with identical {placeholders}. Data content follows the same rule. Static HTML uses `data-i18n="key"`. The validator fails on any gap.
