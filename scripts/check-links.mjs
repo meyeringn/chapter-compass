@@ -4,7 +4,7 @@
 // the run, is reported as an annotation, and the workflow opens or updates one
 // "Broken links" issue. No dependencies; needs Node 18+ for fetch.
 //
-// Links a server refuses to robots (401, 403, 429) are warnings, not failures:
+// Links a server refuses to robots (401, 403, 429, and LinkedIn's 999) are warnings, not failures:
 // a person can usually still open them. Phone numbers can't be checked by a
 // robot, so the "Data last verified" date stays a human check.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -67,7 +67,8 @@ for (const [url, file] of links) {
   // Refusals and timeouts are warnings: many sites block or slow down cloud robots that a person
   // can open fine. Missing pages, unknown domains and silent redirects to a homepage fail the run.
   const unreachable = typeof s === 'string' && /Timeout|TIMEOUT|ECONNRESET|ECONNREFUSED|UND_ERR_SOCKET/.test(s);
-  if (s === 401 || s === 403 || s === 429 || unreachable) { blocked.push(line); console.log(`::warning file=${file}::Couldn't check from GitHub (${s}); open it by hand: ${url}`); }
+  // LinkedIn answers robots with a non-standard 999 even when the profile exists.
+  if (s === 401 || s === 403 || s === 429 || s === 999 || unreachable) { blocked.push(line); console.log(`::warning file=${file}::Couldn't check from GitHub (${s}); open it by hand: ${url}`); }
   else if (typeof s !== 'number' || s >= 400) { broken.push(line); console.log(`::error file=${file}::Broken link (${s}): ${url}`); }
   else console.log(line);
 }
