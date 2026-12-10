@@ -49,6 +49,12 @@ It isn't a legal compliance tool. It's a planning list that makes gaps visible e
 - **November 2026:** on phone-width screens in English, Spanish, French, and Russian, the "Days to plan around" list was wider than the screen, so the page scrolled sideways and the right edge of each day was cut off (WCAG 1.4.10 Reflow). It now fits. A browser test checks every view in every language at 390px on every change.
 - **November 2026:** copying text on a page opened from your own computer (not the website) failed and asked you to copy by hand. It now copies in most browsers.
 
+## How it's tested
+
+- **Automated, on every change:** before a change goes live, axe-core checks each page against WCAG 2.2 A and AA rules at phone (375px) and desktop (1280px) widths. Any failure is flagged on the pull request. [See the latest results](https://github.com/meyeringn/chapter-compass/actions/workflows/accessibility.yml).
+
+Automated tools catch only some barriers. Disabled people still need to test.
+
 ## Known limitations
 - Automated checks run on every change (`tests/smoke.py`: one heading per view, no sideways scrolling, right-to-left Arabic, skip link first) on top of an earlier custom script (labels, names, headings, IDs, target sizes, keyboard flow). It hasn't been tested yet with every screen reader and browser pair. **Testing with JAWS, NVDA, VoiceOver, and TalkBack is the most valuable contribution you can make.**
 - All five translations are AI-assisted drafts awaiting native-speaker review, ideally including Disabled speakers of each language. See [docs/LANGUAGES.md](docs/LANGUAGES.md) for the disability terms chosen in each language and why.
