@@ -1,5 +1,7 @@
 # 🧭 Chapter Compass — A Year-Round Planning Toolkit for UNA-USA Chapters
 
+[![Tests](https://github.com/meyeringn/chapter-compass/actions/workflows/validate.yml/badge.svg)](https://github.com/meyeringn/chapter-compass/actions/workflows/validate.yml) [![Accessibility check](https://github.com/meyeringn/chapter-compass/actions/workflows/accessibility.yml/badge.svg)](https://github.com/meyeringn/chapter-compass/actions/workflows/accessibility.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/meyeringn/chapter-compass/badge)](https://scorecard.dev/viewer/?uri=github.com/meyeringn/chapter-compass) [![License](https://img.shields.io/github/license/meyeringn/chapter-compass)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/meyeringn/chapter-compass?label=release)](https://github.com/meyeringn/chapter-compass/releases/latest)
+
 **Plot your chapter's year.** A free, open-source planning toolkit, in all six official UN languages, for United Nations Association of the USA chapter leaders. Built Disabled-led and accessibility-first.
 
 *Data last verified: November 2026* · Every outside link is checked automatically each week.
